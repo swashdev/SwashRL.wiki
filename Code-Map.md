@@ -62,7 +62,7 @@ equipped in a particular slot, etcetera.
 Defines the `CursesIO` `class`, which contains functions used for input and
 output on the curses interface, defines curses color pairs, and converts color
 flags into curses color pairs.  This `class` will define basic input and
-output functions used in the `SwashIO` `interface` in [iomain.d](#iomain.d) to
+output functions used in the `SwashIO` `interface` in [iomain.d](#iomaind) to
 create more complex behaviors related to basic game IO.
 
 ### [iomain.d]
@@ -73,7 +73,7 @@ by those interfaces to set up complex input and output behaviors such as
 displaying maps, printing characters and lines of text, and managing the
 inventory and equipment screens.
 
-This file will also import [iocurses.d](#iocurses.d) and [ioterm.d](#ioterm.d)
+This file will also import [iocurses.d](#iocursesd) and [ioterm.d](#iotermd)
 depending on what configuration is being compiled (i.e. whether `version` is
 `curses`, `sdl`, or both)
 
@@ -85,7 +85,7 @@ set up the SDL window and initialize fonts, and defines functions which
 convert color flags to SDL color `struct`s.  This `class` also contains
 functions which allow for an "emergency shutdown" of the SDL window in case of
 the user getting stuck in an input loop and defines basic input and output
-functions which are used by the `SwashIO` `interface` in [iomain.d](#iomain.d)
+functions which are used by the `SwashIO` `interface` in [iomain.d](#iomaind)
 to create more complex behaviors.
 
 Also defined in this file is the `SDLException`, which is used to provide
@@ -105,7 +105,7 @@ empty.
 
 Defines a function used to create keymaps, associative arrays or
 [hash maps](https://dlang.org/spec/hash-map.html) which are used to match the
-result of keypresses with movement flags defined in [moves.d](#moves.d).
+result of keypresses with movement flags defined in [moves.d](#movesd).
 
 Also defined in this file is `InvalidKeymapException`, an `Exception` used to
 provide error information about bad keymaps created using the `keymap`
@@ -128,7 +128,7 @@ program shutdowns such as the closure of the SDL window.
 
 The mainloop in `main` also handles user input, checking for messages at the
 end of every turn, and interpreting user input by either directly addressing
-movement flags or passing them into the `umove` function from [mov.d](#mov.d).
+movement flags or passing them into the `umove` function from [mov.d](#movd).
 
 ### [map.d]
 
@@ -149,7 +149,7 @@ generation algorithm will be used.
 ### [mapgen.d]
 
 Contains functions and constants used by the functions in
-[mapalgo.d](#mapalgo.d) to generate maps by carving rooms and corridors,
+[mapalgo.d](#mapalgod) to generate maps by carving rooms and corridors,
 growing mold in the level, et cetera.
 
 This file also contains the `test_map` function, which in debug builds can be
@@ -178,7 +178,7 @@ and monster AI.
 
 Contains flags which define all of the possible "moves" the player can make,
 or in other words all of the possible commands which can be given to the game.
-Some of these are also used in [mov.d](#mov.d) to calculate differences in x
+Some of these are also used in [mov.d](#movd) to calculate differences in x
 and y coordinate during movement.
 
 ### [msg.d]
@@ -226,7 +226,7 @@ in the source code.
 
 Defines functions which initialize the player character and determine whether
 or not a given monster is in fact the player.  Also aliases `Player` to the
-`Monst` `struct` defined in [monst.d](#monst.d)
+`Monst` `struct` defined in [monst.d](#monstd)
 
 
 [cheats.d]:   https://github.com/swashdev/SwashRL/blob/dev/src/cheats.d

@@ -1,5 +1,9 @@
 This page serves as a "map" of all of the files in the `src` directory.  This page should be helpful to new contributors and is intended to help demystify them as to the structure of the code or where to find what they're looking for.
 
+## Table of Contents
+
+1. [List of files and their contents](#List-of-files-and-their-contents)
+
 ## List of files and their contents
 
 What follows is a list of every file in the `src` directory and a brief

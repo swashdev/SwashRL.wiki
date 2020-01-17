@@ -16,6 +16,8 @@ This page serves as a "map" of all of the files in the `src` directory.  This pa
    11. [Miscellaneous](#miscellaneous)
 2. [List of files and their contents](#list-of-files-and-their-contents)
 
+[Back to top]: #table-of-contents
+
 ## List of files by category
 
 What follows is a sorted list of the files in the `src` directory grouped by the file's purpose and function.  Note that some files may be in more than one group.
@@ -109,6 +111,8 @@ What follows is a sorted list of the files in the `src` directory grouped by the
 
 * [sys.d]
 * [util.d]
+
+[Back to top]
 
 ## List of files and their contents
 
@@ -337,6 +341,8 @@ in the source code.
 Defines functions which initialize the player character and determine whether
 or not a given monster is in fact the player.  Also aliases `Player` to the
 `Monst` `struct` defined in [monst.d]
+
+[Back to top]
 
 
 [cheats.d]:   #cheatsd

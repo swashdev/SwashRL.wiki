@@ -305,6 +305,8 @@ them.
 Defines all of the functions and other information related to saving and
 loading from files.  This file also handles file I/O exceptions.
 
+An explanation of the [Save File Format] can be found on this wiki.
+
 ### [sym.d](https://github.com/swashdev/SwashRL/blob/dev/src/sym.d)
 
 Defines the `Symbol` `struct`, which stores data on symbols which are

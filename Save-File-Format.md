@@ -12,7 +12,7 @@ This page will detail the save file format specification for SwashRL.  This file
    3. [Monsters](#monsters)
    4. [The Player](#the-player)
 
-[Back to top]: (#table-of-contents)
+[Back to top]: #table-of-contents
 
 ## General Structure
 

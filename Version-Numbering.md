@@ -2,11 +2,13 @@ SwashRL uses a Release.Revision version numbering system, sometimes annotated as
 
 ## The commit number
 
-Rather than a patch number, the game will report the seven-digit ID of the commit it was on when it was compiled, separated from the version number with a hyphen.  This does not affect the actual version number of the program, and is included mainly for the benefit of bug reports, to make it easier to see which commits have introduced an error.  Thus, for these purposes, the "full" version number is V.RRR-CCCCCCC.
+Rather than a patch number, the game will report the seven-digit ID of the commit it was on when it was compiled, separated from the version number with a hyphen.  This does not affect the actual version number of the program, and is included mainly for the benefit of bug reports, to make it easier to see which commits have introduced an error.  Thus, for these purposes, the "full" version number is V.RRR-CCCCCCC, where CCCCCCC is the first 7 digits of the commit ID at compile time.
 
 ## "In-between" revisions
 
 Throughout SwashRL's history, certain revisions have been released without incrementing the version number.  This is because these revisions are meant to replace the previous revision, rather than represent a new one.  This can be done if a revision changes the method used to perform the previous revision without adding anything new, if a revision is simply an update to the documentation without any code changes, or if an error in the legal text needs to be fixed.
+
+For the benefit of documentation, these "in-between" revisions are marked with a `-1` following the version number; however, this is not reflected in the game's code, because these are not new revision numbers.
 
 Currently, the "in-between" versions include [0.020-1](https://swash.link/history/#0020-1), [0.029-1](https://swash.link/history/#0029-1), and [0.030-1](https://swash.link/history/#0030-1).
 

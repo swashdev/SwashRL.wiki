@@ -24,7 +24,7 @@ Although it is possible in theory to simply write structs directly to files in t
 
 For compatibility purposes, every save file starts with the version number [as defined in global.d](https://github.com/swashdev/SwashRL/blob/dev/src/global.d#L53).
 
-The version number is written as a floating-point number with three digits after the decimal place, following the V.RRR version numbering system that SwashRL uses, where V is the version number and RRR is the three-digit revision number.  The commit number is not included.
+The version number is written as a floating-point number with three digits after the decimal place, following [the V.RRR version numbering system that SwashRL uses](https://github.com/swashdev/SwashRL/wiki/Version-Numbering), where V is the version number and RRR is the three-digit revision number.  The commit number is not included.
 
 [version number]: #version-marker
 [version marker]: #version-marker

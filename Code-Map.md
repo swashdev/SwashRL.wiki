@@ -38,6 +38,7 @@ What follows is a sorted list of the files in the `src` directory grouped by the
 * [mapgen.d]
 * [moves.d]
 * [msg.d]
+* [savefile.d]
 * [tflags.d]
 * [tile.d]
 * [tsyms.d]
@@ -45,6 +46,7 @@ What follows is a sorted list of the files in the `src` directory grouped by the
 ### Global Variables
 
 * [cheats.d]
+* [colors.d]
 * [keymaps.d]
 * [msg.d]
 
@@ -93,6 +95,7 @@ What follows is a sorted list of the files in the `src` directory grouped by the
 ### Visuals and Display
 
 * [color.d]
+* [colors.d]
 * [config.d]
 * [fov.d]
 * [global.d]
@@ -128,9 +131,17 @@ is going to start with a test map rather than generating a normal dungeon.
 
 ### [color.d](https://github.com/swashdev/SwashRL/blob/dev/src/color.d)
 
-Defines a `struct` for representing in-game color data as well as flags used
-to identify particular colors and define specific colors used by the curses
-and SDL terminal user interfaces.
+Defines a `class` for representing in-game color data and a second for
+storing color pairs, each of which is used to determine what colors the
+user interface will use to represent any particular character.
+
+### [colors.d](https://github.com/swashdev/SwashRL/blob/dev/src/colors.d)
+
+Defines standard colors pairs and an `enum` used to represent them in
+the `Symbol` struct defined in [symbols.d].  Also defines a function
+`init_colors` which is used to initialize the standard set of color
+pairs and store them in a global array `CLR` which is used by the game's
+output functions.
 
 ### [config.d](https://github.com/swashdev/SwashRL/blob/dev/src/config.d)
 
@@ -145,8 +156,9 @@ functions related to in-game dice rolls.
 
 Defines functions related to calculating field-of-vision in-game.
 
-Note that this file is not protected by the normal [SwashRL license] and
-instead only contains functions which are protected by the [libtcod license].
+Note that the code in this file is derived from the libtcod source code and
+as such is protected by the [libtcod license] in addition to the
+[SwashRL license].
 
 ### [global.d](https://github.com/swashdev/SwashRL/blob/dev/src/global.d)
 
@@ -174,8 +186,7 @@ equipped in a particular slot, etcetera.
 ### [iocurses.d](https://github.com/swashdev/SwashRL/blob/dev/src/iocurses.d)
 
 Defines the `CursesIO` `class`, which contains functions used for input and
-output on the curses interface, defines curses color pairs, and converts color
-flags into curses color pairs.  This `class` will define basic input and
+output on the curses interface.  This `class` will define basic input and
 output functions used in the `SwashIO` `interface` in [iomain.d] to
 create more complex behaviors related to basic game IO.
 
@@ -303,7 +314,8 @@ them.
 ### [savefile.d](https://github.com/swashdev/SwashRL/blob/dev/src/savefile.d)
 
 Defines all of the functions and other information related to saving and
-loading from files.  This file also handles file I/O exceptions.
+loading from files.  This file also handles file I/O exceptions and determines
+the compatibility of save files from previous versions of the game.
 
 An explanation of the [save file format](Save-File-Format) can be found on this wiki.
 
@@ -349,6 +361,7 @@ or not a given monster is in fact the player.  Also aliases `Player` to the
 
 [cheats.d]:   #cheatsd
 [color.d]:    #colord
+[colors.d]:   #colorsd
 [config.d]:   #configd
 [dice.d]:     #diced
 [fov.d]:      #fovd

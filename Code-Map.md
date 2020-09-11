@@ -138,7 +138,7 @@ user interface will use to represent any particular character.
 ### [colors.d](https://github.com/swashdev/SwashRL/blob/dev/src/colors.d)
 
 Defines standard colors pairs and an `enum` used to represent them in
-the `Symbol` struct defined in [symbols.d].  Also defines a function
+the `Symbol` struct defined in [sym.d].  Also defines a function
 `init_colors` which is used to initialize the standard set of color
 pairs and store them in a global array `CLR` which is used by the game's
 output functions.

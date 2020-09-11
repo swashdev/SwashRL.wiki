@@ -51,7 +51,7 @@ The way that map data is structured in SwashRL necessitates that the `Map` struc
 
 ## Dungeon Level
 
-At time of writing, SwashRL is on version 0.031, and the save files only save data on the level that the player was on when they saved their game.
+At time of writing, SwashRL is on version 0.032, and the save files only save data on the level that the player was on when they saved their game.
 
 Dungeon levels are saved in the directory `save/lev`.
 
@@ -66,8 +66,7 @@ Each `Tile` in the `Map` struct is saved row-by-row in linear order.  The data w
 | Variable                    | Data Type | Explanation |
 |-----------------------------|-----------|-------------|
 | `t.sym.ch`                  | `char`    | What character is used to represent `t` |
-| `t.sym.color.fg`            | `uint`    | What color `t`'s symbol is |
-| `t.sym.color.reverse`       | `bool`    | Whether or not `t`'s color is inverted |
+| `t.sym.color`  `            | `Colors`  | An enum used to select the appropriate color pair for `t` |
 | `t.block_cardinal_movement` | `bool`    | Whether or not `t` blocks movement in cardinal directions (i.e. north, south, east, or west) |
 | `t.block_diagonal_movement` | `bool`    | Whether or not `t` blocks movement in diagonal directions (i.e. northwest, northeast, southeast, and southwest) |
 | `t.block_vision`            | `bool`    | Whether or not `t` blocks line-of-sight |
@@ -88,8 +87,7 @@ If a [placeholder] has _not_ been written, the following data is written to the 
 | Variable              | Data Type | Explanation |
 |-----------------------|-----------|-------------|
 | `i.sym.ch`            | `char`    | What character is used to represent `i` |
-| `i.sym.color.fg`      | `uint`    | What color `i`'s symbol is |
-| `i.sym.color.reverse` | `bool`    | Whether or not `i`'s color is inverted |
+| `i.sym.color`         | `Colors`  | An enum used to select the appropriate color pair for `i` |
 | `i.name`              | `string`  | `i`'s name |
 | `i.type`              | `uint`    | A flag indicating what type of item `i` is, e.g. weapon, armor, &c |
 | `i.equip`             | `uint`    | A flag indicating what equipment slot `i` goes into, if `i` is an equippable item |
@@ -107,8 +105,7 @@ Each `Monst` in the `Map` struct is checked in linear order.  If for whatever re
 | Variable                 | Data Type | Explanation |
 |--------------------------|-----------|-------------|
 | `m.sym.ch`               | `char`    | What character is used to represent `m` |
-| `m.sym.color.fg`         | `uint`    | What color `m`'s symbol is |
-| `m.sym.color.reverse`    | `bool`    | Whether or not `m`'s color is inverted |
+| `m.sym.color`            | `Colors`  | An enum used to select the appropriate color pair for `m` |
 | `m.name`                 | `string`  | `m`'s name |
 | `m.hp`                   | `int`     | `m`'s hit points as of the creation of the save file |
 | `m.fly`                  | `uint`    | A flag indicating whether or not `m` can fly |
@@ -128,7 +125,7 @@ After all of the monsters have been written, a [separator] is written to indicat
 
 ### The Player
 
-As of version 0.031, the player character's `x` and `y` coordinates, stored as `ubyte`s, is saved with the map data.  This is because, as mentioned [previously](#general-structure), the only save function currently available is the one which saves the map data.  This means that any time the player saves their game, their inventory is lost and their hit points will have to be re-rolled.
+As of version 0.032, the player character's `x` and `y` coordinates, stored as `ubyte`s, is saved with the map data.  This is because, as mentioned [previously](#general-structure), the only save function currently available is the one which saves the map data.  This means that any time the player saves their game, their inventory is lost and their hit points will have to be re-rolled.
 
 There is no [separator marker] following the writing of the player, as it is the last piece of data written to the save file.
 

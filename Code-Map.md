@@ -31,6 +31,7 @@ What follows is a sorted list of the files in the `src` directory grouped by the
 
 * [color.d]
 * [config.d]
+* [fonts.d]
 * [global.d]
 * [iflags.d]
 * [inven.d]
@@ -97,6 +98,7 @@ What follows is a sorted list of the files in the `src` directory grouped by the
 * [color.d]
 * [colors.d]
 * [config.d]
+* [fonts.d]
 * [fov.d]
 * [global.d]
 * [iocurses.d]
@@ -151,6 +153,16 @@ Defines various flags used to configure the game at compile-time.
 
 Sets up the random number generator, `Lucky`; and defines `struct`s and
 functions related to in-game dice rolls.
+
+### [fonts.d](https://github.com/swashdev/SwashRL/blob/dev/src/fonts.d)
+
+Defines a `struct` `FontDef` which is used by the SDL interfaces to store
+data for specific fonts, namely the path to a font file and the height and
+width of each tile which uses that font.
+
+Also defines an `enum` `TileSet` which is used to store the three primary
+fonts used by the game and identify them by name, currently `standard`,
+`bold`, and `dyslexic`.
 
 ### [fov.d](https://github.com/swashdev/SwashRL/blob/dev/src/fov.d)
 
@@ -364,6 +376,7 @@ or not a given monster is in fact the player.  Also aliases `Player` to the
 [colors.d]:   #colorsd
 [config.d]:   #configd
 [dice.d]:     #diced
+[fonts.d]:    #fontsd
 [fov.d]:      #fovd
 [global.d]:   #globald
 [iflags.d]:   #iflagsd
